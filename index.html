@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHHA - In Home Help Agency | Compassionate In-Home Care</title>
+    <meta name="description" content="In Home Help Agency (IHHA) provides compassionate, personalized in-home healthcare services." />
+    <link rel="canonical" href="https://ihha.com" />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#14234B',
+                        'navy-dark': '#0E1833',
+                        'green-accent': '#3DBE6C',
+                        'gray-bg': '#F5F7FA',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgba(0,0,0,0.04)',
+                        'card': '0 4px 20px rgba(20, 35, 75, 0.06)',
+                        'card-hover': '0 20px 40px rgba(20, 35, 75, 0.12)',
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7FA;
+            color: #1e293b;
+        }
+
+        /* Sticky Header */
+        .header-scrolled {
+            @apply bg-white/90 backdrop-blur-md shadow-sm;
+        }
+
+        .logo img{
+            width: 150px;
+            height: 180px;
+        }
+
+        /* Hero Slider */
+        .hero-slide {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 20;
+        }
+
+        /* Insurance Logos - Clean, single row */
+        .logo-item {
+            filter: grayscale(100%) brightness(0.9);
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+        .logo-item:hover {
+            filter: grayscale(0) brightness(1);
+            opacity: 1;
+        }
+
+
+
+        /* Service Cards */
+        .service-card {
+            border-radius: 20px !important;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #3DBE6C !important;
+        }
+        .service-card img {
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            transform: translateX(100%);
+            opacity: 0;
+            visibility: hidden;
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #3DBE6C;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3DBE6C;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0 0 8px 8px;
+            z-index: 10000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.3s ease;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .secondary-nav {
+                display: none;
+            }
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* Hero - Increased height, fits screen without cropping */
+        #hero {
+            margin-top: -112px;
+            height: 100vh !important;
+            min-height: 750px !important;
+            max-height: 1100px !important;
+        }
+        @media (min-width: 768px) {
+            #hero {
+                margin-top: -144px;
+                height: 100vh !important;
+                min-height: 800px !important;
+                max-height: 1200px !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            #hero {
+                height: 100vh !important;
+                min-height: 850px !important;
+                max-height: 1300px !important;
+            }
+        }
+        @media (max-width: 640px) {
+            #hero {
+                margin-top: -68px !important;
+                min-height: 600px !important;
+                max-height: 800px !important;
+            }
+        }
+
+        .hero-content {
+            padding-top: 112px;
+            position: relative;
+            z-index: 20;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        @media (min-width: 768px) {
+            .hero-content {
+                padding-top: 144px;
+            }
+        }
+        @media (max-width: 640px) {
+            .hero-content {
+                padding-top: 68px;
+            }
+        }
+
+        /* Smaller, cleaner hero fonts */
+        .hero-headline {
+            font-size: 2.2rem;
+            line-height: 1.2;
+        }
+        .hero-subheadline {
+            font-size: 1rem;
+        }
+        @media (min-width: 640px) {
+            .hero-headline {
+                font-size: 2.8rem;
+            }
+            .hero-subheadline {
+                font-size: 1.1rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .hero-headline {
+                font-size: 3.5rem;
+            }
+            .hero-subheadline {
+                font-size: 1.2rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-headline {
+                font-size: 4rem;
+            }
+            .hero-subheadline {
+                font-size: 1.25rem;
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(20, 35, 75, 0.88) 0%, rgba(20, 35, 75, 0.55) 60%, rgba(20, 35, 75, 0.20) 100%);
+        }
+
+        /* Larger logo */
+        .brand-logo-img {
+            height: 52px;
+            width: auto;
+        }
+        @media (min-width: 768px) {
+            .brand-logo-img {
+                height: 64px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .brand-logo-img {
+                height: 76px;
+            }
+        }
+        .header-row {
+            height: 72px;
+        }
+        @media (min-width: 768px) {
+            .header-row {
+                height: 84px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .header-row {
+                height: 92px;
+            }
+        }
+        @media (max-width: 640px) {
+            .brand-logo-img {
+                height: 42px;
+            }
+            .header-row {
+                height: 62px;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .hero-subheadline {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white shadow-soft">
+
+        <!-- FIRST NAVIGATION (Row 1): Logo + Caregiver Portal -->
+        <div class="bg-white/95 backdrop-blur-sm border-b border-gray-100/50 header-row flex items-center">
+            <div class="container mx-auto px-4 flex items-center justify-between">
+
+                <a href="#" class="flex items-center gap-3 flex-shrink-0" aria-label="IHHA Home">
+                  <div class="logo">
+                    <img src="images\ChatGPT Image May 28, 2026, 05_16_10 PM.png" alt="IHHA Logo" class="brand-logo-img rounded-lg" />
+                  </div>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="bg-green-accent text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-green-accent/25 hover:bg-green-accent/90 hover:shadow-xl transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-user-md"></i> Caregiver Portal
+                    </a>
+                    <button id="hamburger-btn" class="block md:hidden text-2xl text-navy hover:text-green-accent transition-colors p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECOND NAVIGATION (Row 2): Hover turns green -->
+        <div class="secondary-nav bg-navy text-white/90 text-xs md:text-sm py-1.5 border-b border-white/5">
+            <div class="container mx-auto px-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <a href="#" class="hover:text-green-accent transition-colors border-r border-white/20 pr-3">About Us</a>
+                <a href="#" class="hover:text-green-accent transition-colors border-r border-white/20 pr-3">Apply for Home Help Services</a>
+                <a href="#" class="hover:text-green-accent transition-colors border-r border-white/20 pr-3">Caregiver Job Opening</a>
+                <a href="#" class="hover:text-green-accent transition-colors border-r border-white/20 pr-3 hidden lg:inline">Caregiver Resources</a>
+                <a href="#" class="hover:text-green-accent transition-colors hidden lg:inline">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== MOBILE MENU ===================== -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-navy/95 backdrop-blur-xl z-[999] flex flex-col items-center justify-center gap-5 text-white text-xl font-medium p-8 overflow-y-auto">
+        <button id="close-mobile-btn" class="absolute top-6 right-6 text-3xl text-white/60 hover:text-white transition-colors" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#" class="hover:text-green-accent transition-colors">Home</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Personal Care</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Skilled Nursing</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Companion Care</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Medicaid Services</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Resources</a>
+        <a href="#" class="hover:text-green-accent transition-colors">About</a>
+        <div class="w-12 h-px bg-white/20 my-2"></div>
+        <a href="#" class="hover:text-green-accent transition-colors">About Us</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Apply for Home Help Services</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Caregiver Job Opening</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Caregiver Resources</a>
+        <a href="#" class="hover:text-green-accent transition-colors">Contact Us</a>
+        <a href="#" class="bg-green-accent text-white font-semibold px-8 py-3 rounded-full shadow-lg shadow-green-accent/30 hover:shadow-xl transition-all mt-4 flex items-center gap-2">
+            <i class="fas fa-user-md"></i> Caregiver Portal
+        </a>
+    </div>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main id="main-content">
+
+        <!-- ===== HERO SLIDER - Increased height, no cropping ===== -->
+        <section id="hero" class="relative overflow-hidden" aria-label="Hero banner">
+
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-index="0">
+                <img src="images\image (11).png" alt="Caregiver assisting patient" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 hero-gradient z-10"></div>
+                <div class="container mx-auto px-4 max-w-7xl hero-content">
+                    <div class="max-w-2xl text-white">
+                        <span class="inline-block bg-green-accent/20 text-green-accent text-xs md:text-sm font-semibold px-3 py-1 rounded-full mb-4 backdrop-blur-sm border border-green-accent/30">
+                            <i class="fas fa-heart mr-1"></i> Trusted Care Since 2010
+                        </span>
+                        <h1 class="hero-headline font-bold mb-3">Compassionate In-Home Care You Can Trust</h1>
+                        <p class="hero-subheadline text-white/80 mb-5 max-w-lg leading-relaxed">Helping families maintain independence, dignity, and peace of mind.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-green-accent text-white font-semibold text-sm md:text-base rounded-full shadow-lg shadow-green-accent/30 hover:shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2">
+                                <i class="fas fa-calendar-check"></i> Get Started
+                            </a>
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm md:text-base rounded-full border border-white/30 hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i class="fas fa-play-circle"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-index="1">
+                <img src="images\image (10).png" alt="Happy senior couple" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 hero-gradient z-10"></div>
+                <div class="container mx-auto px-4 max-w-7xl hero-content">
+                    <div class="max-w-2xl text-white">
+                        <span class="inline-block bg-green-accent/20 text-green-accent text-xs md:text-sm font-semibold px-3 py-1 rounded-full mb-4 backdrop-blur-sm border border-green-accent/30">
+                            <i class="fas fa-user-check mr-1"></i> Personalized Care
+                        </span>
+                        <h1 class="hero-headline font-bold mb-3">Personalized Care Designed Around Your Family</h1>
+                        <p class="hero-subheadline text-white/80 mb-5 max-w-lg leading-relaxed">Professional support tailored to your healthcare needs.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-green-accent text-white font-semibold text-sm md:text-base rounded-full shadow-lg shadow-green-accent/30 hover:shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2">
+                                <i class="fas fa-hand-holding-heart"></i> Request Consultation
+                            </a>
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm md:text-base rounded-full border border-white/30 hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i class="fas fa-list-ul"></i> View Services
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-index="2">
+                <img src="images\image (12).png" alt="Healthcare professional visiting home" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 hero-gradient z-10"></div>
+                <div class="container mx-auto px-4 max-w-7xl hero-content">
+                    <div class="max-w-2xl text-white">
+                        <span class="inline-block bg-green-accent/20 text-green-accent text-xs md:text-sm font-semibold px-3 py-1 rounded-full mb-4 backdrop-blur-sm border border-green-accent/30">
+                            <i class="fas fa-star mr-1"></i> Exceptional Caregivers
+                        </span>
+                        <h1 class="hero-headline font-bold mb-3">Experienced Caregivers. Exceptional Care.</h1>
+                        <p class="hero-subheadline text-white/80 mb-5 max-w-lg leading-relaxed">Providing quality home healthcare services throughout our communities.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-green-accent text-white font-semibold text-sm md:text-base rounded-full shadow-lg shadow-green-accent/30 hover:shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2">
+                                <i class="fas fa-phone-alt"></i> Contact Us
+                            </a>
+                            <a href="#" class="px-6 py-2.5 md:px-8 md:py-3 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm md:text-base rounded-full border border-white/30 hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i class="fas fa-user-plus"></i> Become a Caregiver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <button id="prev-slide" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-all hover:scale-105" aria-label="Previous slide">
+                <i class="fas fa-chevron-left text-base md:text-xl"></i>
+            </button>
+            <button id="next-slide" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-all hover:scale-105" aria-label="Next slide">
+                <i class="fas fa-chevron-right text-base md:text-xl"></i>
+            </button>
+
+            <!-- Pagination Dots -->
+            <div class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-30 flex gap-2 md:gap-3">
+                <button class="hero-dot w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-index="0" aria-label="Go to slide 1"></button>
+                <button class="hero-dot w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-index="1" aria-label="Go to slide 2"></button>
+                <button class="hero-dot w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-index="2" aria-label="Go to slide 3"></button>
+            </div>
+        </section>
+
+        <!-- ===== INSURANCE PARTNERS - Single row, no double loop ===== -->
+        <section class="py-10 md:py-14 bg-gray-bg border-y border-gray-200/50">
+            <div class="container mx-auto px-4 max-w-7xl">
+                <div class="text-center mb-6">
+                    <span class="text-navy/50 text-xs font-semibold tracking-widest uppercase">Trusted Partners</span>
+                    <h3 class="text-lg md:text-xl font-bold text-navy">Accepted Insurance &amp; Partners</h3>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-6 md:gap-10 py-3">
+                    <img src="images\OIP (17).jpeg" alt="Humana" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\images (3).png" alt="Meridian" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\image (4).png" alt="Blue Cross Blue Shield" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\image (2).png" alt="Molina Healthcare" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\image (6).png" alt="Aetna" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\image (3).png"alt="United Healthcare" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                    <img src="images\HAP Caresource logo.webp" alt="HAP CareSource" class="logo-item h-6 md:h-8 w-auto object-contain" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FEATURED SERVICES ===== -->
+        <section class="py-12 md:py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-7xl">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-green-accent font-semibold text-xs tracking-widest uppercase">Our Services</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-navy mt-2">Our Specialized <span class="text-green-accent">Care Services</span></h2>
+                    <p class="text-gray-500 mt-3 text-sm leading-relaxed">Compassionate and personalized healthcare solutions designed for every stage of life.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                    <div class="service-card overflow-hidden bg-white shadow-card border border-transparent hover:border-green-accent transition-all duration-300 hover:shadow-card-hover">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy mb-2">Apply For Home Service here</h3>
+                        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=800&h=350&fit=crop&crop=center&auto=format&q=80" alt="Personal Care" class="w-full h-52 md:h-56 object-cover" loading="lazy" />
+
+                            <p class="text-gray-500 leading-relaxed text-sm">I am a client, I want to apply for Home Help Services</p>
+                          <a href="#" class="mt-4 inline-flex items-center gap-2 text-green-accent font-semibold text-sm hover:gap-3 transition-all">Apply Now <i class="fas fa-arrow-right text-xs"></i></a> 
+                        </div>
+                    </div>
+                    <div class="service-card overflow-hidden bg-white shadow-card border border-transparent hover:border-green-accent transition-all duration-300 hover:shadow-card-hover">
+                        
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy mb-2">Become A Paid Family Caregiver </h3>
+                           <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&h=350&fit=crop&crop=center&auto=format&q=80" alt="Skilled Nursing" class="w-full h-52 md:h-56 object-cover" loading="lazy" /> 
+                            <p class="text-gray-500 leading-relaxed text-sm">I am a Family Caregiver, I want to be paid $19/hr.</p>
+                            <a href="#" class="mt-4 inline-flex items-center gap-2 text-green-accent font-semibold text-sm hover:gap-3 transition-all">Apply Now <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                    <div class="service-card overflow-hidden bg-white shadow-card border border-transparent hover:border-green-accent transition-all duration-300 hover:shadow-card-hover">
+                       
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-navy mb-2">Become A Paid Caregiver</h3>
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&h=350&fit=crop&crop=center&auto=format&q=80" alt="Companion Care" class="w-full h-52 md:h-56 object-cover" loading="lazy" /> 
+                            <p class="text-gray-500 leading-relaxed text-sm">I am an individual caregiver, I want to be paid $19/hr.</p>
+                            <a href="#" class="mt-4 inline-flex items-center gap-2 text-green-accent font-semibold text-sm hover:gap-3 transition-all">Apply Now <i class="fas fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="py-12 md:py-20 bg-navy text-white">
+            <div class="container mx-auto px-4 max-w-7xl text-center">
+                <h2 class="text-2xl md:text-4xl font-bold mb-3">Ready to Receive <span class="text-green-accent">Quality Home Care?</span></h2>
+                <p class="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-6 leading-relaxed">Our care coordinators are available to assist you today. Let us help you find the perfect care plan.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="#" class="bg-green-accent text-white font-semibold px-6 md:px-8 py-3 rounded-full shadow-lg shadow-green-accent/30 hover:shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2 text-sm md:text-base">
+                        <i class="fas fa-calendar-alt"></i> Request Care
+                    </a>
+                    <a href="#" class="bg-white/10 backdrop-blur-sm text-white font-semibold px-6 md:px-8 py-3 rounded-full border border-white/30 hover:bg-white/20 transition-all flex items-center gap-2 text-sm md:text-base">
+                        <i class="fas fa-phone-alt"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-navy-dark text-white/80 border-t border-white/5">
+        <div class="container mx-auto px-4 max-w-7xl py-12 md:py-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-10 border-b border-white/10">
+                <div>
+                    <h6 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Company</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-accent transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Support</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-green-accent transition-colors">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <h6 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Contact</h6>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-phone-alt text-green-accent w-5"></i> (800) 555-1234</li>
+                        <li><i class="fas fa-envelope text-green-accent w-5"></i> info@ihha.com</li>
+                        <li><i class="fas fa-map-pin text-green-accent w-5"></i> 123 Care Ave, Suite 200</li>
+                        <li class="text-white/50 text-xs pl-7">Detroit, MI 48201</li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <h6 class="font-bold text-white text-xs uppercase tracking-wider mb-3">Connect</h6>
+                    <div class="flex gap-4 text-lg mb-4">
+                        <a href="#" aria-label="Facebook" class="hover:text-green-accent transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" class="hover:text-green-accent transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="hover:text-green-accent transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube" class="hover:text-green-accent transition-colors"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/5 rounded-full px-1 pr-1 border border-white/10">
+                        <input type="email" placeholder="Your email" class="bg-transparent text-sm text-white placeholder-white/40 px-3 py-1.5 w-full focus:outline-none" aria-label="Email newsletter" />
+                        <button class="bg-green-accent text-white p-1.5 rounded-full hover:bg-green-accent/90 transition-colors flex-shrink-0">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 text-xs text-white/40 text-center flex flex-col md:flex-row justify-between gap-2">
+                <p>© 2026 In Home Help Agency. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ---------- MOBILE MENU ----------
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const closeMobileBtn = document.getElementById('close-mobile-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const body = document.body;
+
+            function openMobileMenu() {
+                mobileMenu.classList.add('open');
+                body.classList.add('no-scroll');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('open');
+                body.classList.remove('no-scroll');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            hamburgerBtn.addEventListener('click', openMobileMenu);
+            closeMobileBtn.addEventListener('click', closeMobileMenu);
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                    closeMobileMenu();
+                }
+            });
+
+            // ---------- HERO SLIDER ----------
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentSlide = 0;
+            let heroInterval;
+
+            function goToSlide(index) {
+                slides.forEach(s => s.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('bg-white/60'));
+                dots.forEach(d => d.classList.add('bg-white/30'));
+
+                slides[index].classList.add('active');
+                dots[index].classList.remove('bg-white/30');
+                dots[index].classList.add('bg-white/60');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                const next = (currentSlide + 1) % slides.length;
+                goToSlide(next);
+            }
+
+            function prevSlide() {
+                const prev = (currentSlide - 1 + slides.length) % slides.length;
+                goToSlide(prev);
+            }
+
+            prevBtn.addEventListener('click', () => { resetHeroInterval();
+                prevSlide(); });
+            nextBtn.addEventListener('click', () => { resetHeroInterval();
+                nextSlide(); });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => { resetHeroInterval();
+                    goToSlide(index); });
+                dot.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        resetHeroInterval();
+                        goToSlide(index);
+                    }
+                });
+            });
+
+            function resetHeroInterval() {
+                clearInterval(heroInterval);
+                heroInterval = setInterval(nextSlide, 5000);
+            }
+
+            goToSlide(0);
+            heroInterval = setInterval(nextSlide, 5000);
+
+            const heroSection = document.getElementById('hero');
+            heroSection.addEventListener('mouseenter', () => clearInterval(heroInterval));
+            heroSection.addEventListener('mouseleave', () => {
+                heroInterval = setInterval(nextSlide, 5000);
+            });
+
+            // ---------- HEADER SCROLL EFFECT ----------
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            // ---------- REDUCED MOTION PREFERENCE ----------
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (prefersReducedMotion.matches) {
+                clearInterval(heroInterval);
+                document.querySelectorAll('.hero-slide img').forEach(el => {
+                    el.style.transition = 'none';
+                });
+            }
+
+            console.log('🏥 IHHA - Hero height increased, no cropping, smaller fonts');
+        });
+    </script>
+
+</body>
+</html>
